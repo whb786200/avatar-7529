@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2024年销售额趋势图</title>
+    <script src="https://unpkg.com/@antv/g2@4.2.10/dist/g2.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 900px;
+            width: 100%;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #1a1a2e;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+        #chart {
+            width: 100%;
+            height: 400px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #5B8FF9;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .stat-change {
+            font-size: 12px;
+            margin-top: 8px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .positive {
+            background: #d4edda;
+            color: #155724;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📈 2024年度销售额趋势</h1>
+            <p>单位：万元 &nbsp;|&nbsp; 数据更新于 2026-04-11</p>
+        </div>
+        
+        <div id="chart"></div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: #5B8FF9;"></div>
+                <span>实际销售额</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #5AD8A6;"></div>
+                <span>目标销售额</span>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value">2850</div>
+                <div class="stat-label">年度总销售额</div>
+                <div class="stat-change positive">↑ 25.8% 同比</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">450</div>
+                <div class="stat-label">12月销售额</div>
+                <div class="stat-change positive">↑ 18.4% 环比</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">237.5</div>
+                <div class="stat-label">月均销售额</div>
+                <div class="stat-change positive">↑ 稳步增长</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">98%</div>
+                <div class="stat-label">目标完成率</div>
+                <div class="stat-change positive">✓ 超额完成</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const data = [
+            { month: '1月', sales: 180, target: 200 },
+            { month: '2月', sales: 210, target: 200 },
+            { month: '3月', sales: 195, target: 200 },
+            { month: '4月', sales: 280, target: 250 },
+            { month: '5月', sales: 250, target: 250 },
+            { month: '6月', sales: 320, target: 280 },
+            { month: '7月', sales: 290, target: 300 },
+            { month: '8月', sales: 340, target: 300 },
+            { month: '9月', sales: 380, target: 350 },
+            { month: '10月', sales: 360, target: 380 },
+            { month: '11月', sales: 410, target: 400 },
+            { month: '12月', sales: 450, target: 420 }
+        ];
+
+        const chart = new G2.Chart({
+            container: 'chart',
+            autoFit: true,
+            height: 400,
+            padding: [30, 60, 60, 60]
+        });
+
+        chart.data(data);
+
+        chart.scale('sales', {
+            min: 0,
+            max: 500,
+            alias: '销售额（万元）'
+        });
+
+        chart.axis('month', {
+            label: {
+                style: {
+                    fontSize: 12,
+                    fill: '#666'
+                }
+            },
+            line: {
+                style: {
+                    stroke: '#e5e5e5'
+                }
+            }
+        });
+
+        chart.axis('sales', {
+            label: {
+                formatter: (v) => v + '万',
+                style: {
+                    fontSize: 11,
+                    fill: '#666'
+                }
+            },
+            grid: {
+                line: {
+                    style: {
+                        stroke: '#f0f0f0',
+                        lineDash: [4, 4]
+                    }
+                }
+            }
+        });
+
+        chart.tooltip({
+            showCrosshairs: true,
+            shared: true,
+            background: {
+                radius: 8,
+                padding: [12, 16]
+            },
+            titleStyle: {
+                fontSize: 14,
+                fontWeight: 600,
+                color: '#333'
+            },
+            itemStyle: {
+                fontSize: 12,
+                color: '#666'
+            }
+        });
+
+        // 目标线
+        chart.line()
+            .position('month*target')
+            .color('#5AD8A6')
+            .style({
+                lineWidth: 2,
+                lineDash: [6, 4],
+                strokeOpacity: 0.7
+            })
+            .label('target', (val) => ({
+                content: val,
+                style: {
+                    fill: '#5AD8A6',
+                    fontSize: 10
+                },
+                offsetY: -10
+            }));
+
+        // 实际销售额线
+        chart.line()
+            .position('month*sales')
+            .color('#5B8FF9')
+            .style({
+                lineWidth: 3
+            })
+            .shape('smooth');
+
+        // 面积填充
+        chart.area()
+            .position('month*sales')
+            .color('l(270) 0:rgba(91,143,249,0) 1:rgba(91,143,249,0.3)')
+            .shape('smooth');
+
+        // 数据点
+        chart.point()
+            .position('month*sales')
+            .color('#5B8FF9')
+            .size(6)
+            .style({
+                stroke: '#fff',
+                lineWidth: 2,
+                cursor: 'pointer'
+            })
+            .state('active', {
+                shadowBlur: 10,
+                shadowColor: 'rgba(91, 143, 249, 0.5)'
+            });
+
+        chart.interaction('element-active');
+
+        chart.render();
+    </script>
+</body>
+</html>

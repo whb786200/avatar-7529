@@ -1,0 +1,18 @@
+# TTS / FFmpeg binaries (too large for git)
+data/tts/ffmpeg/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+*.err
+
+# Node modules
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db

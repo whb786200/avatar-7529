@@ -1,0 +1,19 @@
+{
+  "api_key": "sk-cp-PXQmb1JKnHZMvKf7oTSlPUoHfohYbAxifFFzQsvyGVpVIZ9hyvg75cQjdGWNxkJavsfbN0Wzky-KOrIN_tdtjEUIPCgJadGl_KZiM1zIBuqQsT7_Gx7JWLY",
+  "base_url": "https://api.minimaxi.com/v1",
+  "model": "MiniMax-M2.7-highspeed",
+  "temperature": 0.7,
+  "max_tokens": 4000,
+  "port": 8001,
+  "im": {
+    "lark": {
+      "enabled": true,
+      "app_id": "cli_a953731de3f8dcb2",
+      "app_secret": "ZnUPLfMiHbuOmz0rbIhtwbf33W3RAPXB",
+      "encrypt_key": "",
+      "verification_token": ""
+    }
+  },
+  "tts_auto": false,
+  "tts_voice": "Bowen_Mandarin"
+}
